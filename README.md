@@ -3,7 +3,7 @@
 `genesis_lifecycle.py` prepares a Databricks workspace for the Genesis App from the Databricks
 Marketplace, checks it after installing, and removes it.
 
-This is the notebook of Genesis **2.0.2** (built from genesis-agents `622d776218878d8a1d481d9fe278f4f7738a6704`).
+This is the notebook of Genesis **2.0.3** (built from genesis-agents `fb2953095fdd20b4b5daa28e05daa16ddcf85c7c`).
 `main` holds the newest release published here.
 
 ## If your workspace restricts serverless egress
@@ -36,7 +36,7 @@ Allow that domain too, or download the notebook and import it as a file.
 
      https://raw.githubusercontent.com/genesis-computing-ai/genesis-databricks-setup/main/genesis_lifecycle.py
 
-     (or `https://raw.githubusercontent.com/genesis-computing-ai/genesis-databricks-setup/v2.0.2/genesis_lifecycle.py` for exactly this release). If Import -> URL fails (a
+     (or `https://raw.githubusercontent.com/genesis-computing-ai/genesis-databricks-setup/v2.0.3/genesis_lifecycle.py` for exactly this release). If Import -> URL fails (a
      workspace with restricted egress), download `genesis_lifecycle.py` from that address and use
      Import -> File from the same folder menu instead.
    - **Databricks CLI.** From a copy of this repository, with your own email in the path:

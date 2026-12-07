@@ -48,7 +48,7 @@ notebook only ever adopts or deletes what carries its own install id.
   and URL, and schedules the watchdog (below) when run from the imported notebook.
 - **grant_data** — after postinstall: lets Genesis read the customer's existing data with
   no person signed in (scheduled jobs, missions, scans) through its
-  ``genesis_databricks_app`` connection. That SQL never runs as the App's own service
+  ``databricks_app`` connection. That SQL never runs as the App's own service
   principal, which can read the App's master key: the first run creates a **data reader**,
   the service principal ``<app_name>-data-reader-<install id prefix>`` with no access to the
   App's secret scope (found by the client id kept there, whatever its name),
@@ -178,7 +178,7 @@ DATA_CATALOG_PRIVILEGES = ("USE_CATALOG", "BROWSE")
 DATA_READ_PRIVILEGES = ("USE_SCHEMA", "SELECT")
 """What grant_data gives on each schema it names, or on a whole catalog: read, never write."""
 DATA_GRANTS_REACH = (
-    "Every Genesis user can then read this data through the genesis_databricks_app "
+    "Every Genesis user can then read this data through the databricks_app "
     "connection, whatever their own Unity Catalog permissions."
 )
 _DATA_NAME_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_-]{0,254}")
@@ -387,7 +387,7 @@ class Install:
     def expected_bindings(self) -> dict[str, tuple[str, dict[str, Any]]]:
         """Resource key → (binding type, binding) the App must have, as ``app.yaml`` reads them.
 
-        ``sql-warehouse``: the SQL warehouse the seeded ``genesis_databricks`` connection
+        ``sql-warehouse``: the SQL warehouse the seeded ``databricks_warehouse`` connection
         runs on, as each signed-in user. Required: without it the App starts with no
         Databricks connection, and each user would have to make one by hand.
         """
